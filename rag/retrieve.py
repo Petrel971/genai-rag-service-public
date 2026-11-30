@@ -63,3 +63,15 @@ def search(query: str, k: int = 5, mode: str = "hybrid_rerank", pool: int = 30,
         if len(out) == k:
             break
     return out
+
+
+if __name__ == "__main__":
+    import argparse
+    ap = argparse.ArgumentParser(description="Teste la recherche sur une requête")
+    ap.add_argument("query")
+    ap.add_argument("--k", type=int, default=5)
+    ap.add_argument("--mode", default="hybrid_rerank",
+                    choices=["bm25", "dense", "hybrid", "hybrid_rerank"])
+    a = ap.parse_args()
+    for h in search(a.query, k=a.k, mode=a.mode):
+        print(f"{h['score']:>8.3f}  [{h['doc_id']}] {h['title'][:70]}")
