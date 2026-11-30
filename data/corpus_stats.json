@@ -1,0 +1,11 @@
+{
+  "n_docs": 548,
+  "types": {
+    "Question-réponse": 282,
+    "Fiche pratique": 265,
+    "Comment faire si...": 1
+  },
+  "chars_median": 6081,
+  "chars_max": 92500,
+  "sections_total": 5214
+}

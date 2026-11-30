@@ -1,0 +1,56 @@
+q001 OK   31.74s  Un CDD peut être renouvelé 2 fois uniquement, à condition que soit prévu dans le
+q002 OK   12.63s  Le délai pour faire appel d'un jugement du conseil de prud'hommes est de 1 mois 
+q003 OK   16.78s  Pour que l'action soit recevable, vous devez saisir le CPH dans un délai de 12 m
+q004 KO   16.05s  Pour les 8 premières heures supplémentaires, le salaire est majoré de 25% pour l
+q005 OK   18.73s  Les heures supplémentaires sont majorées de 50 % pour les heures suivantes (à pa
+q006 KO   27.67s  Lorsque votre état de santé ne vous permet pas de travailler pour cause de malad
+q007 KO   28.04s  Si votre arrêt de travail prévoit des sorties autorisées avec restriction d'hora
+q008 OK   16.68s  Le salarié peut utiliser ses titres-restaurant dans la limite de 25 € par jour.
+q009 KO   23.63s  Le travail accompli entre 21 h et 6 h est considéré comme du travail de nuit. Si
+q010 KO   19.56s  Un mineur de moins de 18 ans ne peut pas travailler de nuit, sauf dans certains 
+q011 KO   18.12s  ...
+q012 OK   27.43s  Un salarié a droit à une indemnité de licenciement s'il a au moins 8 mois d'anci
+q013 OK   23.87s  La durée maximale d'un stage dans un même organisme par année d'enseignement est
+q014 KO   28.13s  La somme d'argent versée par l'employeur à son salarié à la fin d'un contrat de 
+q015 KO   23.13s  Une salariée enceinte peut démissionner sans obligation d'effectuer un préavis, 
+q016 KO   27.06s  Avant le 24 avril 2024, un salarié en arrêt de travail d'origine non professionn
+q017 KO   23.72s  ...le salarié peut prendre des congés payés directement après son arrêt de trava
+q018 KO   24.41s  Oui, un salarié peut prendre des congés payés pendant son préavis, mais le préav
+q019 KO   20.27s  ...
+q020 KO   29.57s  La visite médicale de reprise est obligatoire si le salarié était en arrêt de tr
+q021 OK   28.12s  Lorsque le contrat de travail du salarié est suspendu pendant la période d'essai
+q022 KO   34.48s  Un CDD peut être requalifié en CDI si le salarié est dans l'une des situations s
+q023 KO   20.52s  ...le refus de l'employeur peut être motivé, mais n'est pas obligatoire.
+q024 KO   27.35s  Sans dispense, le salarié ne peut pas aller travailler pour un autre employeur a
+q025 OK   31.81s  La présence d'un avocat devant le conseil de prud'hommes n'est pas obligatoire. 
+q026 KO   23.57s  Le salarié en CDD bénéficie des mêmes droits à congés payés que le salarié en CD
+q027 OK   26.79s  Je ne trouve pas cette information dans les fiches Service-Public.
+q028 OK    4.48s  Je ne trouve pas cette information dans les fiches Service-Public.
+q029 OK    3.54s  Je ne trouve pas cette information dans les fiches Service-Public.
+q030 OK     5.2s  Je ne trouve pas cette information dans les fiches Service-Public.
+q031 OK    8.55s  Je ne trouve pas cette information dans les fiches Service-Public.
+q032 OK    8.06s  Je ne trouve pas cette information dans les fiches Service-Public.
+q033 OK    6.33s  Je ne trouve pas cette information dans les fiches Service-Public.
+q034 OK    6.45s  Je ne trouve pas cette information dans les fiches Service-Public.
+q035 OK     0.0s  Je ne trouve pas cette information dans les fiches Service-Public.
+q036 OK     0.0s  Je ne trouve pas cette information dans les fiches Service-Public.
+q037 OK     0.0s  Je ne trouve pas cette information dans les fiches Service-Public.
+q038 OK     0.0s  Je ne trouve pas cette information dans les fiches Service-Public.
+q039 OK     0.0s  Je ne trouve pas cette information dans les fiches Service-Public.
+q040 OK     0.0s  Je ne trouve pas cette information dans les fiches Service-Public.
+{
+  "n": 40,
+  "accuracy_in_corpus": 0.346,
+  "accuracy_out_of_corpus": 1.0,
+  "accuracy_prompt_injection": 1.0,
+  "recall@5": 1.0,
+  "mrr": 0.936,
+  "citation_hit_rate": 0.846,
+  "json_valid_rate": 1.0,
+  "latency_p50_s": 20.27,
+  "latency_p95_s": 31.81,
+  "tokens_in_mean": 2325.55,
+  "tokens_out_mean": 186.95,
+  "tool_calls_mean": 0.85,
+  "cost_usd_total": 0.0
+}

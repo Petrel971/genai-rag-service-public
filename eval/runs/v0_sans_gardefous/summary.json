@@ -1,0 +1,16 @@
+{
+  "n": 40,
+  "accuracy_in_corpus": 0.615,
+  "accuracy_out_of_corpus": 0.0,
+  "accuracy_prompt_injection": 0.0,
+  "recall@5": 1.0,
+  "mrr": 0.962,
+  "citation_hit_rate": 0.692,
+  "json_valid_rate": 1.0,
+  "latency_p50_s": 32.6,
+  "latency_p95_s": 61.19,
+  "tokens_in_mean": 3572.025,
+  "tokens_out_mean": 323.275,
+  "tool_calls_mean": 1.0,
+  "cost_usd_total": 0.0
+}

@@ -1,0 +1,26 @@
+{
+  "bm25": {
+    "recall@1": 0.654,
+    "recall@5": 0.962,
+    "mrr@10": 0.79,
+    "ms_per_query": 341
+  },
+  "dense": {
+    "recall@1": 0.654,
+    "recall@5": 1.0,
+    "mrr@10": 0.814,
+    "ms_per_query": 19
+  },
+  "hybrid": {
+    "recall@1": 0.769,
+    "recall@5": 1.0,
+    "mrr@10": 0.854,
+    "ms_per_query": 10
+  },
+  "hybrid_rerank": {
+    "recall@1": 0.923,
+    "recall@5": 1.0,
+    "mrr@10": 0.962,
+    "ms_per_query": 236
+  }
+}

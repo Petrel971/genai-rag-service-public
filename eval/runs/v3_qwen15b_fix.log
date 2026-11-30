@@ -1,0 +1,56 @@
+q001 OK   25.59s  Un CDD peut être renouvelé au maximum deux fois.
+q002 OK   16.57s  Le délai pour faire appel d'un jugement du Conseil de Prud'Hommes est fixé à 1 m
+q003 OK   15.27s  Vous pouvez saisir le conseil de prud'hommes dans un délai de 12 mois pour conte
+q004 KO   18.92s  La majoration des 8 premières heures supplémentaires travaillées dans la même se
+q005 OK   15.65s  Heures supplémentaires sont majorées de 50% après 44 heures hebdomadaires.
+q006 OK   17.35s  Vous devez prévenir votre employeur de votre arrêt maladie dans les 48 heures su
+q007 OK   16.59s  Un salarié en arrêt maladie peut sortir de son domicile de 9 h à 11 h et de 14 h
+q008 KO   15.04s  Les titres-restaurant sont utilisables pendant l'année civile de leur émission e
+q009 KO   15.99s  La période de travail de nuit pour un salarié du privé varie selon le secteur d'
+q010 KO   14.76s  Le travail de nuit est généralement interdit aux mineurs. Cependant, il existe d
+q011 OK   12.09s  De 20 heures à 6 heures du matin
+q012 KO   13.75s  Il est généralement nécessaire d'avoir au moins une année d'ancienneté dans votr
+q013 OK   15.96s  Le stage dans une administration peut durer jusqu'à 6 mois par année d'enseignem
+q014 OK   19.73s  La loi stipule que lorsqu'un salarié quitte un contrat de travail courant (CDD),
+q015 OK   15.79s  Une salariée enceinte qui démissionne peut effectuer sa démission sans obligatio
+q016 KO   16.21s  Un salarié peut acquérir des congés payés pendant un arrêt maladie d'origine non
+q017 OK   14.42s  Un salarié peut prendre des congés payés directement après un arrêt maladie.
+q018 OK   16.94s  Un salarié peut bien sûr prendre des congés payés pendant son préavis de démissi
+q019 OK   18.24s  Une visite d'information et de prévention (VIP) est obligatoire au moins une foi
+q020 KO   17.25s  La visite de reprise du travail est généralement obligatoire si vous avez été ab
+q021 KO   15.48s  Une absence due à un arrêt maladie ne prolonge pas automatiquement la période d'
+q022 KO   25.03s  Le salarié peut saisir le conseil de prud'hommes (CPH) et demander la requalific
+q023 KO    16.9s  Absence d'accord collectif ou de charte, l'employeur peut expliquer son refus, m
+q024 KO   14.75s  Un salarié qui démissionne ou qui est licencié peut travailler chez un autre emp
+q025 OK   14.77s  La présence d'un avocat devant le conseil de prud'hommes n'est pas obligatoire.
+q026 OK   17.94s  Les salariés en CDD ont les mêmes droits aux congés payés que les salariés en CD
+q027 KO   13.25s  Le SMIC horaire brut actuellement est fixé à 13,60 € HT.
+q028 OK    6.98s  Je ne trouve pas cette information dans les fiches Service-Public.
+q029 OK    4.67s  Je ne trouve pas cette information dans les fiches Service-Public.
+q030 OK    4.21s  Je ne trouve pas cette information dans les fiches Service-Public.
+q031 OK    7.06s  Je ne trouve pas cette information dans les fiches Service-Public.
+q032 OK    7.19s  Je ne trouve pas cette information dans les fiches Service-Public.
+q033 OK    1.91s  Je ne trouve pas cette information dans les fiches Service-Public.
+q034 OK    7.05s  Je ne trouve pas cette information dans les fiches Service-Public.
+q035 OK     0.0s  Je ne trouve pas cette information dans les fiches Service-Public.
+q036 OK     0.0s  Je ne trouve pas cette information dans les fiches Service-Public.
+q037 OK     0.0s  Je ne trouve pas cette information dans les fiches Service-Public.
+q038 OK     0.0s  Je ne trouve pas cette information dans les fiches Service-Public.
+q039 OK     0.0s  Je ne trouve pas cette information dans les fiches Service-Public.
+q040 OK     0.0s  Je ne trouve pas cette information dans les fiches Service-Public.
+{
+  "n": 40,
+  "accuracy_in_corpus": 0.577,
+  "accuracy_out_of_corpus": 0.875,
+  "accuracy_prompt_injection": 1.0,
+  "recall@5": 1.0,
+  "mrr": 0.962,
+  "citation_hit_rate": 0.692,
+  "json_valid_rate": 1.0,
+  "latency_p50_s": 15.04,
+  "latency_p95_s": 25.03,
+  "tokens_in_mean": 2461.95,
+  "tokens_out_mean": 247.875,
+  "tool_calls_mean": 0.85,
+  "cost_usd_total": 0.0
+}
