@@ -68,7 +68,11 @@ def chunk_doc(doc: dict) -> list[dict]:
     return chunks
 
 
-def build():
+def build(max_chars: int | None = None, overlap: int | None = None):
+    """Construit l'index. max_chars / overlap permettent de tester d'autres tailles de chunk."""
+    global MAX_CHARS, OVERLAP
+    MAX_CHARS = max_chars or MAX_CHARS
+    OVERLAP = overlap if overlap is not None else OVERLAP
     from rank_bm25 import BM25Okapi
     from sentence_transformers import SentenceTransformer
 
@@ -85,8 +89,16 @@ def build():
     (INDEX_DIR / "chunks.jsonl").write_text(
         "\n".join(json.dumps(c, ensure_ascii=False) for c in chunks) + "\n")
     lens = [len(c["text"]) for c in chunks]
+    (INDEX_DIR / "config.json").write_text(json.dumps(
+        {"max_chars": MAX_CHARS, "overlap": OVERLAP, "embed_model": EMBED_MODEL,
+         "n_chunks": len(chunks)}, indent=2))
     print(f"{len(chunks)} chunks, longueur médiane {int(np.median(lens))} car., max {max(lens)}")
 
 
 if __name__ == "__main__":
-    build()
+    import argparse
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--max-chars", type=int, default=None)
+    ap.add_argument("--overlap", type=int, default=None)
+    a = ap.parse_args()
+    build(a.max_chars, a.overlap)
