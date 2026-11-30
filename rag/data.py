@@ -57,7 +57,19 @@ def build_corpus() -> list[dict]:
     return docs
 
 
+def sample(n: int = 20, seed: int = 0):
+    """Affiche n fiches tirées au hasard (consigne : lire ses données avant de choisir le chunking)."""
+    import random
+    docs = [json.loads(l) for l in OUT.read_text().splitlines()]
+    for d in random.Random(seed).sample(docs, n):
+        first = d["sections"][0]["text"][:200].replace("\n", " ") if d["sections"] else ""
+        print(f"[{d['doc_id']}] {d['type']} | {d['title']}\n    {len(d['sections'])} sections | {first}\n")
+
+
 def main():
+    import sys
+    if "--sample" in sys.argv:
+        return sample()
     docs = build_corpus()
     OUT.write_text("\n".join(json.dumps(d, ensure_ascii=False) for d in docs) + "\n")
     lens = [sum(len(s["text"]) for s in d["sections"]) for d in docs]
