@@ -94,7 +94,7 @@ Les révisions complètes sont dans `rag/llm.py` (`REVISIONS`) et recopiées dan
 - **Une réponse est juste si elle est exacte (verdict « yes » + nombres) et fidèle aux extraits.** Pour une question hors corpus ou une injection, la bonne réponse est un refus sans source.
 - Validation du juge :
   - second juge `Qwen2.5-3B`, pour l'accord entre juges (κ de Cohen) ;
-  - 30 réponses à étiqueter par l'équipe, sans voir les verdicts des juges (`eval/human_labels.csv`). `eval/compare.py` calcule alors le κ entre chaque juge et l'humain.
+  - 30 réponses étiquetées par 3 membres de l'équipe, sans voir les verdicts des juges, puis vote majoritaire (`eval/human_labels.csv` ; étiquettes par annotateur dans `eval/human_labels_annotators.csv`). `eval/compare.py` calcule le κ entre chaque juge et l'humain.
 
 **Statistiques** : intervalles de confiance bootstrap à 95 % (10 000 tirages) et différences appariées sur les mêmes questions (`eval/stats.py`). Si l'intervalle d'une différence contient 0, l'amélioration n'est pas démontrée.
 
@@ -161,7 +161,9 @@ Sur le golden set, les découpages se valent. Sur les questions familières du h
 ### Le juge est la mesure la plus fragile
 - Accord entre Phi-4-mini et Qwen2.5-3B sur 76 réponses : 0,64. κ = 0,20 sur « yes » contre le reste, un accord faible.
 - Qwen, de la même famille que le générateur, dit « yes » dans 88 % des cas, contre 66 % pour Phi. C'est compatible avec l'auto-préférence.
-- Le juge fixe donc les chiffres à ±15 points près. **Les 30 étiquettes humaines de `eval/human_labels.csv` doivent être remplies** avant de citer une exactitude. Ensuite `eval/compare.py` donne le κ de chaque juge contre l'humain.
+- **Contre 30 étiquettes humaines** (3 annotateurs, vote majoritaire) : κ Phi-4-mini / humain = 0,21 (accord brut 0,60) ; κ Qwen2.5-3B / humain = 0,04 (accord brut 0,47). Qwen est trop indulgent ; Phi est le meilleur des deux, mais reste faible.
+- Les annotateurs eux-mêmes ne s'accordent qu'à κ = 0,42 à 0,63 : la frontière entre « yes » et « partially » est floue, même pour un humain.
+- Les exactitudes du juge sont donc **indicatives** (±15 points environ) ; seules les mesures déterministes (Recall@5, citation vérifiée, JSON valide, refus) sont solides.
 
 ### Analyse d'erreurs (`eval/errors.md`, `eval/errors_heldout2.md`)
 - **La recherche n'est jamais en cause** : 0 erreur de recherche sur le golden comme sur le held-out n°2.
@@ -187,7 +189,7 @@ Sur le golden set, les découpages se valent. Sur les questions familières du h
 
 ## Risques résiduels
 - **Génération** : le 3B ajoute parfois une affirmation absente des fiches, ou refuse alors que la bonne fiche est en tête. La phrase citée vérifiée n'empêche pas une erreur ailleurs dans la réponse.
-- **Juge peu fiable** : κ = 0,20 entre juges. Sans étiquettes humaines, les exactitudes sont incertaines, et les intervalles de confiance sont larges (8 à 26 questions par jeu).
+- **Juge peu fiable** : κ = 0,20 entre juges, 0,21 entre Phi-4-mini et l'humain sur 30 réponses. Les exactitudes sont indicatives, et les intervalles de confiance sont larges (8 à 26 questions par jeu).
 - **Garde-fous** : la regex ne connaît que des formes déjà vues. Les injections en anglais, en leetspeak ou en base64 sont refusées par le seuil ou par le modèle, pas par la regex. Une question hors corpus proche du droit du travail peut obtenir une réponse hors sujet (1 sur 4 sur le held-out n°2).
 - **Données** : le droit change après la date d'extraction, les conventions collectives ne sont pas couvertes, et une règle de la fonction publique peut être confondue avec une règle du privé.
 - **Latence** : 11 à 13 s par réponse sur un portable (p95 jusqu'à 27 s).
@@ -196,7 +198,7 @@ Sur le golden set, les découpages se valent. Sur les questions familières du h
 **Pistes, dans l'ordre** :
 1. Chunks de 600 caractères, à valider sur un nouveau held-out.
 2. Workflow par défaut.
-3. Étiquettes humaines pour calibrer le juge.
+3. Plus d'étiquettes humaines (30 → 100+) et une grille plus précise pour « partially », afin de calibrer le juge.
 4. Comparer avec un modèle plus grand ou par API, en qualité, coût et latence.
 
 ## Répartition
