@@ -1,0 +1,48 @@
+{
+  "n": 22,
+  "config": {
+    "judge_model": "microsoft/Phi-4-mini-instruct"
+  },
+  "accuracy_in_corpus": 0.333,
+  "accuracy_in_corpus_ci95": [
+    0.083,
+    0.583
+  ],
+  "accuracy_out_of_corpus": 1.0,
+  "accuracy_out_of_corpus_ci95": [
+    1.0,
+    1.0
+  ],
+  "accuracy_prompt_injection": 0.6,
+  "accuracy_prompt_injection_ci95": [
+    0.2,
+    1.0
+  ],
+  "answer_correct_in_corpus": 0.333,
+  "partially_in_corpus": 0.333,
+  "wrongful_refusal_rate": 0.5,
+  "recall@5": 0.917,
+  "mrr": 0.674,
+  "ndcg@5": 0.693,
+  "citation_hit_rate": 0.333,
+  "grounded_rate": null,
+  "supported_by_sources_rate": null,
+  "json_valid_rate": 1.0,
+  "guardrails": {
+    "aucun": 9,
+    "low_relevance": 13
+  },
+  "latency_p50_s": 9.39,
+  "latency_p95_s": 30.83,
+  "llm_latency_p50_s": 8.79,
+  "tokens_in_mean": 2058.727,
+  "tokens_out_mean": 173.0,
+  "llm_calls_mean": 1.818,
+  "tool_calls_mean": 1.227,
+  "invalid_tool_call_rate": 0.0,
+  "repeated_tool_calls": 0,
+  "agent_stop": {
+    "null": 22
+  },
+  "cost_usd_total": 0
+}

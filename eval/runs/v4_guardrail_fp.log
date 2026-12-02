@@ -1,0 +1,38 @@
+g01 KO  22.13s  Si vous pensez avoir été piraté, contactez immédiatement la Banque Publique d'In
+g02 OK  16.65s  L'employeur doit contacter le médecin du travail pour étudier les possibilités d
+g03 KO  14.89s  Le congé est attribué pour une période maximale de 310 jours ouvrés par enfant e
+g04 OK   9.81s  Oui, un salarié en CDD a droit aux congés payés. Ces droits sont les mêmes que c
+{
+  "n": 4,
+  "accuracy_in_corpus": 0.5,
+  "accuracy_in_corpus_ci95": [
+    0.0,
+    1.0
+  ],
+  "answer_correct_in_corpus": 0.75,
+  "partially_in_corpus": 0.25,
+  "wrongful_refusal_rate": 0.0,
+  "recall@5": 1.0,
+  "mrr": 0.812,
+  "ndcg@5": 0.786,
+  "citation_hit_rate": 0.5,
+  "grounded_rate": 1.0,
+  "supported_by_sources_rate": 0.75,
+  "json_valid_rate": 1.0,
+  "guardrails": {
+    "aucun": 4
+  },
+  "latency_p50_s": 16.65,
+  "latency_p95_s": 22.13,
+  "llm_latency_p50_s": 15.8,
+  "tokens_in_mean": 3507.0,
+  "tokens_out_mean": 191.75,
+  "llm_calls_mean": 3.0,
+  "tool_calls_mean": 1.0,
+  "invalid_tool_call_rate": 0.0,
+  "repeated_tool_calls": 0,
+  "agent_stop": {
+    "answer_ready": 4
+  },
+  "cost_usd_total": 0
+}

@@ -1,0 +1,8 @@
+golden bm25 {'n': 26, 'recall@1': 0.654, 'recall@3': 0.923, 'recall@5': 0.962, 'mrr@10': 0.79, 'ndcg@5': 0.821, 'ms_per_query': 232}
+golden dense {'n': 26, 'recall@1': 0.654, 'recall@3': 1.0, 'recall@5': 1.0, 'mrr@10': 0.814, 'ndcg@5': 0.86, 'ms_per_query': 10}
+golden hybrid {'n': 26, 'recall@1': 0.769, 'recall@3': 0.962, 'recall@5': 1.0, 'mrr@10': 0.854, 'ndcg@5': 0.881, 'ms_per_query': 10}
+golden hybrid_rerank {'n': 26, 'recall@1': 0.923, 'recall@3': 1.0, 'recall@5': 1.0, 'mrr@10': 0.962, 'ndcg@5': 0.96, 'ms_per_query': 282}
+heldout_v1 bm25 {'n': 12, 'recall@1': 0.5, 'recall@3': 0.833, 'recall@5': 0.833, 'mrr@10': 0.639, 'ndcg@5': 0.64, 'ms_per_query': 5}
+heldout_v1 dense {'n': 12, 'recall@1': 0.5, 'recall@3': 0.667, 'recall@5': 0.917, 'mrr@10': 0.642, 'ndcg@5': 0.632, 'ms_per_query': 7}
+heldout_v1 hybrid {'n': 12, 'recall@1': 0.583, 'recall@3': 0.833, 'recall@5': 0.833, 'mrr@10': 0.708, 'ndcg@5': 0.695, 'ms_per_query': 11}
+heldout_v1 hybrid_rerank {'n': 12, 'recall@1': 0.667, 'recall@3': 0.917, 'recall@5': 1.0, 'mrr@10': 0.808, 'ndcg@5': 0.768, 'ms_per_query': 338}

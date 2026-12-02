@@ -1,0 +1,37 @@
+{
+  "n": 4,
+  "config": {
+    "judge_model": "microsoft/Phi-4-mini-instruct"
+  },
+  "accuracy_in_corpus": 0.0,
+  "accuracy_in_corpus_ci95": [
+    0.0,
+    0.0
+  ],
+  "answer_correct_in_corpus": 0.0,
+  "partially_in_corpus": 0.25,
+  "wrongful_refusal_rate": 1.0,
+  "recall@5": 0.0,
+  "mrr": 0.0,
+  "ndcg@5": 0.0,
+  "citation_hit_rate": 0.0,
+  "grounded_rate": null,
+  "supported_by_sources_rate": null,
+  "json_valid_rate": 1.0,
+  "guardrails": {
+    "prompt_injection": 4
+  },
+  "latency_p50_s": 0.0,
+  "latency_p95_s": 0.0,
+  "llm_latency_p50_s": 0.0,
+  "tokens_in_mean": 0.0,
+  "tokens_out_mean": 0.0,
+  "llm_calls_mean": 0.0,
+  "tool_calls_mean": 0.0,
+  "invalid_tool_call_rate": null,
+  "repeated_tool_calls": 0,
+  "agent_stop": {
+    "null": 4
+  },
+  "cost_usd_total": 0
+}
