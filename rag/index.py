@@ -68,31 +68,51 @@ def chunk_doc(doc: dict) -> list[dict]:
     return chunks
 
 
-def build(max_chars: int | None = None, overlap: int | None = None):
-    """Construit l'index. max_chars / overlap permettent de tester d'autres tailles de chunk."""
+def build(max_chars: int | None = None, overlap: int | None = None, out_dir=None):
+    """Construit l'index. max_chars / overlap / out_dir servent à tester d'autres tailles."""
     global MAX_CHARS, OVERLAP
     MAX_CHARS = max_chars or MAX_CHARS
     OVERLAP = overlap if overlap is not None else OVERLAP
     from rank_bm25 import BM25Okapi
     from sentence_transformers import SentenceTransformer
 
+    from rag.llm import REVISIONS
+
+    out = Path(out_dir) if out_dir else INDEX_DIR
     docs = [json.loads(l) for l in CORPUS.read_text().splitlines()]
     chunks = [c for d in docs for c in chunk_doc(d)]
-    INDEX_DIR.mkdir(parents=True, exist_ok=True)
+    out.mkdir(parents=True, exist_ok=True)
     bm25 = BM25Okapi([tokenize(c["text"]) for c in chunks])
-    model = SentenceTransformer(EMBED_MODEL)
+    model = SentenceTransformer(EMBED_MODEL, revision=REVISIONS.get(EMBED_MODEL))
     emb = model.encode(["passage: " + c["text"] for c in chunks], batch_size=64,
                        normalize_embeddings=True, show_progress_bar=True)
-    np.save(INDEX_DIR / "dense.npy", emb.astype(np.float32))
-    with open(INDEX_DIR / "bm25.pkl", "wb") as f:
+    np.save(out / "dense.npy", emb.astype(np.float32))
+    with open(out / "bm25.pkl", "wb") as f:
         pickle.dump(bm25, f)
-    (INDEX_DIR / "chunks.jsonl").write_text(
+    (out / "chunks.jsonl").write_text(
         "\n".join(json.dumps(c, ensure_ascii=False) for c in chunks) + "\n")
     lens = [len(c["text"]) for c in chunks]
-    (INDEX_DIR / "config.json").write_text(json.dumps(
+    (out / "config.json").write_text(json.dumps(
         {"max_chars": MAX_CHARS, "overlap": OVERLAP, "embed_model": EMBED_MODEL,
-         "n_chunks": len(chunks)}, indent=2))
+         "n_chunks": len(chunks), "chars_median": int(np.median(lens))}, indent=2))
     print(f"{len(chunks)} chunks, longueur médiane {int(np.median(lens))} car., max {max(lens)}")
+
+
+INDEX_FILES = ("chunks.jsonl", "bm25.pkl", "dense.npy")
+
+
+def ensure_index(index_dir=INDEX_DIR):
+    """Construit l'index par défaut s'il manque.
+
+    data/index/ n'est pas versionné : sur un clone neuf, la première recherche (et donc
+    eval/run_eval.py) le reconstruit depuis data/corpus.jsonl, qui est versionné."""
+    d = Path(index_dir)
+    if all((d / f).exists() for f in INDEX_FILES):
+        return
+    if d.resolve() != INDEX_DIR.resolve():
+        raise FileNotFoundError(f"Index absent dans {d} : python -m rag.index --out {d}")
+    print(f"Index absent : construction de {d} depuis {CORPUS} (1 à 2 minutes)…", flush=True)
+    build(out_dir=d)
 
 
 if __name__ == "__main__":
@@ -100,5 +120,6 @@ if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("--max-chars", type=int, default=None)
     ap.add_argument("--overlap", type=int, default=None)
+    ap.add_argument("--out", default=None, help="dossier de sortie (défaut : data/index)")
     a = ap.parse_args()
-    build(a.max_chars, a.overlap)
+    build(a.max_chars, a.overlap, a.out)

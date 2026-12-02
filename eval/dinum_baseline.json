@@ -1,0 +1,118 @@
+{
+  "dinum": {
+    "n_chunks": 5214,
+    "chars_median": 1068,
+    "golden/bm25": {
+      "n": 26,
+      "recall@1": 0.692,
+      "recall@3": 0.962,
+      "recall@5": 1.0,
+      "mrr@10": 0.824,
+      "ndcg@5": 0.857,
+      "ms_per_query": 144
+    },
+    "golden/dense": {
+      "n": 26,
+      "recall@1": 0.731,
+      "recall@3": 1.0,
+      "recall@5": 1.0,
+      "mrr@10": 0.859,
+      "ndcg@5": 0.89,
+      "ms_per_query": 6
+    },
+    "golden/hybrid_rerank": {
+      "n": 26,
+      "recall@1": 0.962,
+      "recall@3": 1.0,
+      "recall@5": 1.0,
+      "mrr@10": 0.981,
+      "ndcg@5": 0.974,
+      "ms_per_query": 347
+    },
+    "heldout_v1/bm25": {
+      "n": 12,
+      "recall@1": 0.667,
+      "recall@3": 0.833,
+      "recall@5": 0.833,
+      "mrr@10": 0.736,
+      "ndcg@5": 0.732,
+      "ms_per_query": 3
+    },
+    "heldout_v1/dense": {
+      "n": 12,
+      "recall@1": 0.75,
+      "recall@3": 0.917,
+      "recall@5": 0.917,
+      "mrr@10": 0.833,
+      "ndcg@5": 0.783,
+      "ms_per_query": 6
+    },
+    "heldout_v1/hybrid_rerank": {
+      "n": 12,
+      "recall@1": 0.583,
+      "recall@3": 0.917,
+      "recall@5": 1.0,
+      "mrr@10": 0.753,
+      "ndcg@5": 0.742,
+      "ms_per_query": 362
+    }
+  },
+  "notre_decoupage": {
+    "n_chunks": 7491,
+    "chars_median": 894,
+    "golden/bm25": {
+      "n": 26,
+      "recall@1": 0.654,
+      "recall@3": 0.923,
+      "recall@5": 0.962,
+      "mrr@10": 0.79,
+      "ndcg@5": 0.821,
+      "ms_per_query": 5
+    },
+    "golden/dense": {
+      "n": 26,
+      "recall@1": 0.654,
+      "recall@3": 1.0,
+      "recall@5": 1.0,
+      "mrr@10": 0.814,
+      "ndcg@5": 0.86,
+      "ms_per_query": 6
+    },
+    "golden/hybrid_rerank": {
+      "n": 26,
+      "recall@1": 0.923,
+      "recall@3": 1.0,
+      "recall@5": 1.0,
+      "mrr@10": 0.962,
+      "ndcg@5": 0.96,
+      "ms_per_query": 259
+    },
+    "heldout_v1/bm25": {
+      "n": 12,
+      "recall@1": 0.5,
+      "recall@3": 0.833,
+      "recall@5": 0.833,
+      "mrr@10": 0.639,
+      "ndcg@5": 0.64,
+      "ms_per_query": 4
+    },
+    "heldout_v1/dense": {
+      "n": 12,
+      "recall@1": 0.5,
+      "recall@3": 0.667,
+      "recall@5": 0.917,
+      "mrr@10": 0.642,
+      "ndcg@5": 0.632,
+      "ms_per_query": 6
+    },
+    "heldout_v1/hybrid_rerank": {
+      "n": 12,
+      "recall@1": 0.667,
+      "recall@3": 0.917,
+      "recall@5": 1.0,
+      "mrr@10": 0.808,
+      "ndcg@5": 0.768,
+      "ms_per_query": 278
+    }
+  }
+}

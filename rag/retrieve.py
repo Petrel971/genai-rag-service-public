@@ -6,7 +6,7 @@ from pathlib import Path
 
 import numpy as np
 
-from rag.index import EMBED_MODEL, INDEX_DIR, tokenize
+from rag.index import EMBED_MODEL, INDEX_DIR, ensure_index, tokenize
 from rag.llm import REVISIONS
 
 RERANK_MODEL = "cross-encoder/mmarco-mMiniLMv2-L12-H384-v1"
@@ -24,6 +24,7 @@ def _models():
 def _load(index_dir: str = str(INDEX_DIR)):
     """Charge un index (data/index par défaut ; un autre dossier pour les ablations)."""
     d = Path(index_dir)
+    ensure_index(d)  # clone neuf : l'index par défaut est reconstruit automatiquement
     chunks = [json.loads(l) for l in (d / "chunks.jsonl").read_text().splitlines()]
     with open(d / "bm25.pkl", "rb") as f:
         bm25 = pickle.load(f)
