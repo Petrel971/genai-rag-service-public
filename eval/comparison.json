@@ -454,6 +454,10 @@
     "yes_rate_qwen": 0.881578947368421
   },
   "human": {
-    "status": "eval/human_labels.csv créé (30 réponses, dont 16 désaccords) : à étiqueter à l'aveugle (yes / partially / no)"
+    "status": "30 étiquettes humaines",
+    "kappa_phi_vs_human": 0.2139737991266375,
+    "kappa_qwen_vs_human": 0.036144578313253045,
+    "agreement_phi_vs_human": 0.6,
+    "agreement_qwen_vs_human": 0.4666666666666667
   }
 }

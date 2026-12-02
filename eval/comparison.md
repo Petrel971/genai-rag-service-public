@@ -45,4 +45,5 @@ Généré par `eval/compare.py`. Tous les runs sont notés par le même juge fin
 
 ## 4. Étiquettes humaines
 
-- eval/human_labels.csv créé (30 réponses, dont 16 désaccords) : à étiqueter à l'aveugle (yes / partially / no).
+- 30 étiquettes humaines.
+- κ Phi-4-mini / humain : 0.21 (accord 0.60) ; κ Qwen2.5-3B / humain : 0.04 (accord 0.47).
