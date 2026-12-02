@@ -2,29 +2,39 @@
 import json
 import pickle
 from functools import lru_cache
+from pathlib import Path
 
 import numpy as np
 
 from rag.index import EMBED_MODEL, INDEX_DIR, tokenize
+from rag.llm import REVISIONS
 
 RERANK_MODEL = "cross-encoder/mmarco-mMiniLMv2-L12-H384-v1"
 RRF_K = 60
 
 
 @lru_cache(maxsize=1)
-def _load():
+def _models():
     from sentence_transformers import CrossEncoder, SentenceTransformer
-    chunks = [json.loads(l) for l in (INDEX_DIR / "chunks.jsonl").read_text().splitlines()]
-    with open(INDEX_DIR / "bm25.pkl", "rb") as f:
+    return (SentenceTransformer(EMBED_MODEL, revision=REVISIONS.get(EMBED_MODEL)),
+            CrossEncoder(RERANK_MODEL, revision=REVISIONS.get(RERANK_MODEL)))
+
+
+@lru_cache(maxsize=4)
+def _load(index_dir: str = str(INDEX_DIR)):
+    """Charge un index (data/index par défaut ; un autre dossier pour les ablations)."""
+    d = Path(index_dir)
+    chunks = [json.loads(l) for l in (d / "chunks.jsonl").read_text().splitlines()]
+    with open(d / "bm25.pkl", "rb") as f:
         bm25 = pickle.load(f)
-    dense = np.load(INDEX_DIR / "dense.npy")
-    return chunks, bm25, dense, SentenceTransformer(EMBED_MODEL), CrossEncoder(RERANK_MODEL)
+    dense = np.load(d / "dense.npy")
+    return (chunks, bm25, dense, *_models())
 
 
 def search(query: str, k: int = 5, mode: str = "hybrid_rerank", pool: int = 30,
-           doc_type: str | None = None) -> list[dict]:
+           doc_type: str | None = None, index_dir: str | None = None) -> list[dict]:
     """mode : bm25 | dense | hybrid | hybrid_rerank. doc_type : filtre de métadonnées."""
-    chunks, bm25, dense, emb_model, reranker = _load()
+    chunks, bm25, dense, emb_model, reranker = _load(index_dir or str(INDEX_DIR))
     mask = np.ones(len(chunks), bool)
     if doc_type:
         mask = np.array([c["type"] == doc_type for c in chunks])
@@ -72,6 +82,7 @@ if __name__ == "__main__":
     ap.add_argument("--k", type=int, default=5)
     ap.add_argument("--mode", default="hybrid_rerank",
                     choices=["bm25", "dense", "hybrid", "hybrid_rerank"])
+    ap.add_argument("--index-dir", default=None)
     a = ap.parse_args()
-    for h in search(a.query, k=a.k, mode=a.mode):
+    for h in search(a.query, k=a.k, mode=a.mode, index_dir=a.index_dir):
         print(f"{h['score']:>8.3f}  [{h['doc_id']}] {h['title'][:70]}")
