@@ -1,19 +1,23 @@
-# Groupe 5 — répartition (à valider par le groupe)
+# Groupe 5 — répartition
 
 | Part | Responsable | Fichiers | À l'oral (~2 min) |
 |---|---|---|---|
-| A · Données | à définir | `rag/data.py`, `DATA_CARD.md` | corpus, analyse rapide, nettoyage |
-| B · Chunking + index | à définir | `rag/index.py` | choix du chunking, embeddings |
-| C · Recherche | à définir | `rag/retrieve.py`, `eval/retrieval_ablation.py` | BM25 vs dense vs hybride vs rerank |
-| D · Agent + démo | Lucas | `rag/agent.py`, `rag/llm.py`, `app.py` | architecture et démo live |
-| E · Évaluation | à définir | `eval/golden.jsonl`, `eval/run_eval.py` | résultats, erreurs, risques |
+| A · Données | Amine | `rag/data.py`, `DATA_CARD.md`, `eval/heldout_v1.jsonl`, `eval/heldout_v2.jsonl`, `eval/guardrail_fp.jsonl` | corpus, lecture des fiches, nettoyage, jeux de questions |
+| B · Chunking + index | Manuel | `rag/index.py`, `eval/chunking_ablation.py`, `eval/dinum_baseline.py`, `tests/` | découpage par structure, tailles de chunk, baseline DINUM, tests |
+| C · Recherche | Jean | `rag/retrieve.py`, `eval/retrieval_ablation.py`, `eval/metrics.py` | BM25 / dense / hybride / rerank, Recall, MRR, nDCG |
+| D · Agent + démo | Lucas | `rag/agent.py`, `rag/llm.py`, `app.py` | agent, garde-fous, phrase citée vérifiée, démo live |
+| E · Évaluation | Nathan | `eval/golden.jsonl`, `eval/run_eval.py`, `eval/judge.py`, `eval/stats.py`, `eval/compare.py`, `eval/errors.py` | protocole, juge, résultats v0 → v4, held-out, erreurs, risques |
 
-## Ce qui reste à faire par chacun (mar 1/12 – mer 2/12)
-- A : relire 20 fiches au hasard, compléter la data card (graphique de longueur des fiches).
-- B : tester 2 tailles de chunk (600 / 1200) avec `retrieval_ablation.py`.
-- C : tester k du pool, filtre `doc_type`, éventuellement bge-m3 DINUM comme baseline.
-- D : comparer Qwen2.5-1.5B et 3B (qualité / latence), enregistrer la démo.
-- E : analyser les erreurs de `eval/results.jsonl`, ajouter des questions difficiles.
+## Ordre de passage à l'oral (10 min)
+1. Amine : corpus, data card, lecture des fiches, jeux de questions
+2. Manuel : chunking structuré, tailles de chunk, baseline DINUM, tests
+3. Jean : recherche hybride, tableau BM25 / dense / hybride / rerank
+4. Lucas : agent, garde-fous, démo live (vidéo de secours)
+5. Nathan : protocole d'évaluation, résultats, held-out, analyse d'erreurs, risques
 
-Commits : chacun commit ses propres fichiers avec sa vraie date (pas d'antidatage).
+## Avant la soutenance
+- **Étiquettes humaines** (Nathan et Lucas, 15 min) : remplir la colonne `human_label` de `eval/human_labels.csv` (yes / partially / no) **sans regarder les verdicts des juges**, puis lancer `uv run python eval/compare.py` : le κ juge/humain s'ajoute à `eval/comparison.md`.
+- **Démo** : lancer `uv run streamlit run app.py` 5 minutes avant ; le premier chargement des modèles prend environ 30 s.
+- Répéter l'oral une fois en entier, chrono en main (10 min).
+
 Code freeze : mer 2/12 23:59, `git tag v1.0`.
